@@ -1,0 +1,22 @@
+version: "3.9"
+
+# ============================================================
+# Frontend only — points to a running backend
+# Usage: docker-compose -f docker-compose-frontend.yml up --build
+# Requires backend to be running at VITE_API_URL
+# ============================================================
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
+    image: warehouse-frontend
+    container_name: warehouse-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5000}
+    restart: unless-stopped
